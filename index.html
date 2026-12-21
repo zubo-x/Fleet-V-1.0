@@ -519,6 +519,7 @@ input[type=number]{width:100%;font:inherit;padding:8px 10px;border:1px solid var
   function bupd(){var t=tot();document.getElementById("tin").textContent=t.i;document.getElementById("tout").textContent=t.o;var m=bmsgs();document.getElementById("breport-in").textContent=m.a;document.getElementById("breport-out").textContent=m.b;bsave();}
   function brender(){
     bbox.innerHTML="";
+    var frag=document.createDocumentFragment();
     BROWS.forEach(function(n){
       var r=document.createElement("div");r.className="brow";
       var l=document.createElement("span");l.textContent=n;r.appendChild(l);
@@ -528,8 +529,9 @@ input[type=number]{width:100%;font:inherit;padding:8px 10px;border:1px solid var
         inp.addEventListener("input",function(){(B.r[n]=B.r[n]||{})[k]=inp.value;bupd();});
         r.appendChild(inp);
       });
-      bbox.appendChild(r);
+      frag.appendChild(r);
     });
+    bbox.appendChild(frag);
     bdateEl.value=B.date;bstore.value=B.store||"";bupd();
   }
   bdateEl.addEventListener("input",function(){B.date=bdateEl.value;B.dm=bdateEl.value;B.da=today();bupd();});
@@ -1033,11 +1035,13 @@ input[type=number]{width:100%;font:inherit;padding:8px 10px;border:1px solid var
   }
   gprog();
   var SK2="hub-set-v1",SET=sload();
-  function sdef(){return{wh:["Cumilla","Sylhet","Chittagong","Bhanga","Rangpur","Mirpur","Central"],teams:{},order:["S","B","L"],sh:540,bkDays:7,lastBk:0,theme:"teal"};}
+  if(G.wh==="Bhanga"){G.wh="Bhanga Faridpur";gsave();}
+  function sdef(){return{wh:["Cumilla","Sylhet","Chittagong","Bhanga Faridpur","Rangpur","Mirpur","Central"],teams:{},order:["S","B","L"],sh:540,bkDays:7,lastBk:0,theme:"teal"};}
   function sload(){
     var d=sdef();
     try{var r=localStorage.getItem(SK2);if(r){var o=JSON.parse(r);if(o&&typeof o==="object"){for(var k in o)d[k]=o[k];}}}catch(e){}
     if(!Array.isArray(d.wh))d.wh=sdef().wh;
+    d.wh=d.wh.map(function(n){return String(n).trim()==="Bhanga"?"Bhanga Faridpur":n;});
     if(!d.teams||typeof d.teams!=="object")d.teams={};
     if(!Array.isArray(d.order))d.order=sdef().order;
     return d;
@@ -1366,7 +1370,7 @@ input[type=number]{width:100%;font:inherit;padding:8px 10px;border:1px solid var
   var GNOTE="";
   function bnorm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");}
   function gbrow(wh,no){
-    var alias={chittagong:"ctg"},base=bnorm(wh);base=alias[base]||base;
+    var alias={chittagong:"ctg",bhangafaridpur:"bhanga"},base=bnorm(wh);base=alias[base]||base;
     if(!base)return null;
     var m=String(no||"").match(/\d+/),n=m?+m[0]:0,names={},c=[];
     BROWS.forEach(function(r){names[bnorm(r)]=r;});
