@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f5a45">
+<meta name="theme-color" id="tc" content="#0c1310">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Fleet</title>
@@ -305,7 +305,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
   <section id="p6" hidden>
     <h1>সেটিংস</h1>
     <div id="pset"></div>
-    <p class="appver">Fleet · version v-1.0</p>
+    <p class="appver">Fleet · version v-1.1</p>
   </section>
   <section id="p3" hidden>
     <div class="top"><h1>Info</h1><button class="ghost edit-btn" id="iedit" type="button">সম্পাদনা</button></div>
@@ -1034,7 +1034,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
   function spad(n){return String(n).padStart(2,"0");}
   function sel(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   var THEMES=["teal","blue","orange","red","white","purple","black","classic"];
-  function applyTheme(){var de=document.documentElement;if(de)de.setAttribute("data-fleet",THEMES.indexOf(SET.theme)>=0?SET.theme:"teal");}
+  function applyTheme(){var de=document.documentElement;if(!de)return;de.setAttribute("data-fleet",THEMES.indexOf(SET.theme)>=0?SET.theme:"teal");var tc=document.getElementById("tc");if(tc){var bg=getComputedStyle(de).getPropertyValue("--bg").trim();if(bg)tc.setAttribute("content",bg);}}
   function applyWh(){
     var s=document.getElementById("gwh");s.innerHTML="";
     var list=SET.wh.map(function(n){return String(n).trim();}).filter(Boolean);
